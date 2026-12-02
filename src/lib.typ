@@ -1,5 +1,7 @@
 #import "theme.typ": ceanema
-#import "slides.typ": slide, title-slide, outline-slide, end-slide
+#import "slides.typ": (
+  slide, title-slide, outline-slide, end-slide, speakers-slide, speaker-slide,
+)
 #import "graphics.typ": cube-pattern
 #import "colors.typ": (
   color-palette, cea-red, cea-black, cea-white, cea-blue, cea-yellow, cea-gray,

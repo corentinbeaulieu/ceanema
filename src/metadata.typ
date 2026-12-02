@@ -18,6 +18,8 @@
       name: person.name,
       affiliations: items(person.at("affiliations", default: info.institution)),
       email: person.at("email", default: none),
+      photo: person.at("photo", default: none),
+      cv: person.at("cv", default: ()),
     )
   })
   let index = info.at("corresponding-author-idx", default: auto)
@@ -28,7 +30,7 @@
       message: "corresponding-author-idx must be a valid zero-based index into the author list.")
   }
   let corresponding-author = if index != none { people.at(index) } else {
-    (name: none, affiliations: items(info.institution), email: none)
+    (name: none, affiliations: items(info.institution), email: none, photo: none, cv: ())
   }
   (people: people, index: index, corresponding-author: corresponding-author)
 }

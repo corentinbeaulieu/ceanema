@@ -9,6 +9,7 @@
     contents: "Contents",
     thanks: "Thank you for your attention",
     questions: "Questions?",
+    speakers: "Speakers",
     last-author: [ & ],
     date-format: "[year]-[month]-[day]",
   ),
@@ -16,6 +17,7 @@
     contents: "Sommaire",
     thanks: "Merci de votre attention",
     questions: "Des questions ?",
+    speakers: "Intervenants",
     last-author: [ et ],
     date-format: "[day]/[month]/[year]",
   ),
@@ -27,6 +29,9 @@
   text-font: "Poppins",
   math-font: "Libertinus Math",
   code-font: "Geist Mono",
+  section-variant: "light",
+  outline-variant: "light",
+  end-variant: "light",
   ..args,
   body
 ) = {
@@ -37,6 +42,9 @@
   let store = config-store(
     title: none,
     locale: locale,
+    section-variant: section-variant,
+    outline-variant: outline-variant,
+    end-variant: end-variant,
     page-overrides: overrides.at("page", default: (:)),
   )
   let page = config-page(..utils.page-args-from-aspect-ratio(aspect-ratio))
@@ -66,6 +74,8 @@
   )
 
   set heading(numbering: "1.")
+  show heading.where(level: 3): set heading(numbering: none)
+  show heading.where(level: 3): set text(fill: color-palette.primary, size: 20pt, weight: "bold")
   set text(lang: lang, font: text-font)
 
   body

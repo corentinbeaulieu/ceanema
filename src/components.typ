@@ -1,6 +1,14 @@
 #import "@preview/touying:0.8.1": config-page, utils
+#import "colors.typ": color-palette
 #import "graphics.typ" as graphics
 #import "metadata.typ": contributors, present
+
+#let section-variants = (
+  light: (fill: color-palette.white, text: color-palette.text, accent: color-palette.primary),
+  blue:  (fill: color-palette.complementary-dark, text: color-palette.white, accent: color-palette.white),
+  gray:  (fill: color-palette.black, text: color-palette.white, accent: color-palette.white),
+  red:   (fill: color-palette.primary, text: color-palette.white, accent: color-palette.white),
+)
 
 #let event-info(self) = {
   let conference = self.info.at("conference", default: none)
@@ -56,15 +64,34 @@
   margin: (top: 50pt + 5%),
 )
 
-#let cover-page(colors) = config-page(
-  fill: colors.white,
-  background: place(top + right, graphics.decoration(colors.primary, graphics.cover-pattern)),
-)
+#let cover-page(
+  colors,
+  fill: none,
+  accent: none,
+  decorated: true,
+) = {
+  let fill = if fill == none { colors.white } else { fill }
+  let accent = if accent == none { colors.primary } else { accent }
+  config-page(
+    fill: fill,
+    background: if decorated {
+      place(top + right, graphics.decoration(accent, graphics.cover-pattern))
+    },
+  )
+}
 
-#let section-page(colors) = config-page(
-  fill: colors.white,
-  background: graphics.decoration(colors.primary, graphics.section-pattern),
-)
+#let section-page(
+  colors,
+  fill: none,
+  accent: none,
+) = {
+  let fill = if fill == none { colors.white } else { fill }
+  let accent = if accent == none { colors.primary } else { accent }
+  config-page(
+    fill: fill,
+    background: graphics.decoration(accent, graphics.section-pattern),
+  )
+}
 
 // Keep each detail as a separate stack item so the cover controls spacing.
 #let cover(
@@ -73,16 +100,21 @@
   subtitle,
   title-size: 28pt,
   subtitle-size: 20pt,
+  text-color: none,
+  logo-image: none,
+  logo-height: 40%,
   ..details,
 ) = {
-  set text(fill: self.colors.text)
+  let text-color = if text-color == none { self.colors.text } else { text-color }
+  let logo-image = if logo-image == none { graphics.cea-logo } else { logo-image }
+  set text(fill: text-color)
   stack(
     dir: ttb,
     spacing: 5%,
     stack(
       dir: ltr,
       spacing: 5%,
-      image(graphics.cea-logo, height: 40%),
+      image(logo-image, height: logo-height),
       self.info.at("extra-logos", default: self.info.logo),
     ),
     v(10%),

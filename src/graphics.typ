@@ -2,6 +2,13 @@
 
 #let cea-logo = read("../assets/cea-logo.svg", encoding: none)
 
+#let logo(background, text) = {
+  bytes(
+    cea-logo.slice(0, 383) + bytes(background.to-hex()) + cea-logo.slice(390, 404)
+      + bytes(text.to-hex()) + cea-logo.slice(411),
+  )
+}
+
 // Geometry in SVG user units. The rounded vertical scale preserves the
 // original artwork's stroke placement.
 #let half-width = 18
@@ -71,10 +78,28 @@
   "################################",
 ))
 
+#let right-pattern = range(18).map(i => (52, i + 0.5))
+
+#let cut-pattern = {
+  let result = ()
+  for i in range(17) {
+    for k in range(6) {
+      result.push((i + 2 * k - 0.5, i + 0.5))
+    }
+  }
+  result
+}
+
 // Slide decorations use the full page or header as their clipping viewport.
 #let decoration(color, pattern) = layout(size => {
   let viewport = "width=\"" + str(size.width.pt()) + "pt\" height=\"" + str(size.height.pt()) + "pt\""
   image(cubes(viewport, color, pattern))
+})
+
+#let cut-decoration(color) = layout(size => {
+  let width = size.width * 0.3
+  let viewport = "width=\"" + str(width.pt()) + "pt\" height=\"" + str(size.height.pt()) + "pt\""
+  image(cubes(viewport, color, cut-pattern))
 })
 
 /// Draw a staggered grid of cubes. Each # marks a cube and each . a gap.
