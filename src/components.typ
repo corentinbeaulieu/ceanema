@@ -18,14 +18,14 @@
     let byline = (title, contributors(info).corresponding-author.name).filter(present).join([ --- ])
     align(bottom, block(
       width: 100%,
-      height: 40pt,
+      height: 46pt,
       inset: (rest: 8pt, right: 8pt + 1em),
       fill: self.colors.white,
       grid(
         align: (center + horizon, left + horizon, left + horizon, right + horizon),
         columns: (4%, 1fr, auto, auto),
         column-gutter: 1em,
-        image(graphics.cea-logo, height: 24pt),
+        image(graphics.cea-logo, height: 10mm),
         block(width: 100%, byline),
         event-info(self),
         text(weight: "bold", fill: self.colors.primary, context {
