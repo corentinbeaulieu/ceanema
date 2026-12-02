@@ -11,7 +11,7 @@
 
 #let footer = config-page(
   footer: self => {
-    set text(size: 10pt, fill: self.colors.text)
+    set text(size: 12pt, fill: self.colors.text)
     let info = self.info
     let title = if info.short-title == auto { info.title } else { info.short-title }
 
@@ -40,7 +40,7 @@
 
 #let header = config-page(
   header: self => {
-    set text(weight: "bold", fill: self.colors.primary, size: 28pt)
+    set text(weight: "bold", fill: self.colors.primary, size: 32pt)
     let title = if self.store.title != none {
       utils.call-or-display(self, self.store.title)
     } else {
@@ -67,7 +67,14 @@
 )
 
 // Keep each detail as a separate stack item so the cover controls spacing.
-#let cover(self, title, subtitle, ..details) = {
+#let cover(
+  self,
+  title,
+  subtitle,
+  title-size: 28pt,
+  subtitle-size: 20pt,
+  ..details,
+) = {
   set text(fill: self.colors.text)
   stack(
     dir: ttb,
@@ -79,8 +86,8 @@
       self.info.at("extra-logos", default: self.info.logo),
     ),
     v(10%),
-    if present(title) { text(size: 36pt, weight: "bold", title) },
-    if present(subtitle) { text(size: 24pt, subtitle) },
+    if present(title) { text(size: title-size, weight: "bold", title) },
+    if present(subtitle) { text(size: subtitle-size, subtitle) },
     v(1fr),
     ..details.pos(),
     text(size: 12pt, {
@@ -121,5 +128,5 @@
     person.name,
     if present(person.email) { link("mailto:" + person.email) } else { info.contact },
   ).filter(present)
-  if lines.len() > 0 { text(size: 16pt, lines.join[\ ]) }
+  if lines.len() > 0 { text(size: 14pt, lines.join[\ ]) }
 }

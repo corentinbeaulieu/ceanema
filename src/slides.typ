@@ -41,7 +41,7 @@
   self = page-defaults(self, footer, header)
 
   let colors = utils.merge-dicts(self, config).colors
-  set text(fill: colors.text, size: 14pt)
+  set text(fill: colors.text, size: 18pt)
   touying-slide(
     self: self,
     config: config,
@@ -76,8 +76,9 @@
   let questions = if questions == auto { locale.questions } else { questions }
   self = page-defaults(self, cover-page(resolved.colors), config-common(freeze-slide-counter: true))
   let body = cover(
-    resolved, thanks, if questions != none { text(weight: "bold", questions) },
+    resolved, thanks, if questions != none { text(size: 24pt, weight: "bold", questions) },
     contact(resolved.info, affiliations: affiliations),
+    title-size: 40pt,
   )
   touying-slide(self: self, config: config, body)
 })
@@ -94,10 +95,10 @@
       let number = counter(heading).at(location).first()
       let prefix = {
         set text(fill: colors.primary)
-        text(size: 20pt, weight: "bold", str(number))
+        text(size: 14pt, weight: "bold", str(number))
         text(size: 8pt, sym.square.filled)
       }
-      let inner = text(size: 20pt, weight: "bold", fill: colors.text, it.element.body)
+      let inner = text(size: 14pt, weight: "bold", fill: colors.text, it.element.body)
       set block(spacing: 2em)
       link(location, it.indented(prefix, inner))
     }
@@ -117,10 +118,10 @@
       align: (right + bottom, right + bottom, left + horizon),
       columns: (0.22fr, auto, 0.7fr),
       column-gutter: (1pt, 3em),
-      text(weight: "bold", size: 128pt, fill: colors.primary,
+      text(weight: "bold", size: 135pt, fill: colors.primary,
         utils.display-current-heading-number(level: 1, numbering: "1")),
       text(weight: "bold", size: 48pt, fill: colors.primary, sym.square.filled),
-      text(weight: "bold", size: 64pt, utils.display-current-heading(level: 1, numbered: false)),
+      text(weight: "bold", size: 54pt, utils.display-current-heading(level: 1, numbered: false)),
     ),
     v(75pt + 5em),
   )
