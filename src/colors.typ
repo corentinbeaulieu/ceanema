@@ -6,7 +6,7 @@
   "light": rgb("#7E9CBB"),
 )
 #let cea-yellow   = rgb("#FFCD31")
-#let cea-gray     = rgb("#1E1E1E")
+#let cea-gray     = rgb("#262626")
 #let cea-macaron  = rgb("#DA837B")
 #let cea-archipel = rgb("#00939D")
 #let cea-opera    = rgb("#BD987A")
